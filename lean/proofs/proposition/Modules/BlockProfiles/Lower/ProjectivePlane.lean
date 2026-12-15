@@ -1,0 +1,38 @@
+/-
+Lower bound for Erdős problem 732 by Noga Alon, formalized by Jingxuan Ding.
+Pinned source: https://github.com/SpringSense-Innovation-Institute/ai-for-math-lean/tree/7222fb34e4763dc4609621f0e0e8c3aa5b51a9b6/erdos-problems/erdos732
+Adapted to the Lean4Human module layout. MIT notice in BlockProfiles.Lower.Basic.
+-/
+
+import BlockProfiles.Lower.Basic
+
+noncomputable section
+
+namespace ErdosProblems
+namespace P732
+
+/-! The projective-plane interface used by Alon's construction. -/
+
+structure ProjectivePlane (q : ℕ) where
+  Point : Type
+  [instFintypePoint : Fintype Point]
+  [instDecidableEqPoint : DecidableEq Point]
+  card_points : Fintype.card Point = q ^ 2 + q + 1
+  line : Fin (q ^ 2 + q + 1) → Finset Point
+  line_card : ∀ i : Fin (q ^ 2 + q + 1), (line i).card = q + 1
+  pair_unique_line :
+    ∀ ⦃a b : Point⦄, a ≠ b →
+      ∃! i : Fin (q ^ 2 + q + 1), a ∈ line i ∧ b ∈ line i
+
+instance {q : ℕ} (π : ProjectivePlane q) : Fintype π.Point := π.instFintypePoint
+instance {q : ℕ} (π : ProjectivePlane q) : DecidableEq π.Point := π.instDecidableEqPoint
+
+def PrimePower (q : ℕ) : Prop :=
+  ∃ p k : ℕ, Nat.Prime p ∧ 0 < k ∧ q = p ^ k
+
+theorem PrimePower.two_le {q : ℕ} (hq : PrimePower q) : 2 ≤ q := by
+  rcases hq with ⟨p, k, hp, hk, rfl⟩
+  exact hp.two_le.trans (le_self_pow hp.one_le hk.ne')
+
+end P732
+end ErdosProblems
