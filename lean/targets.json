@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "839d365325862c309d3f67a06295b5bfbc96da0a8cfa542a52c75f657aeed16f",
-      "source": {
-        "revision": "db0773b8a8049f2041415c581da30e906602c520",
-        "path": "README.md",
-        "sha256": "949e79c49e433b6f7f47ea4c5dd4a80def006c71289031f21a5fc3b6a524971a",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section VI, item 2, equation (1) and the next sentence comparing the two bounds, printed page 35, archive PDF page 12.",
-        "prior_credit": "Erdős posed the two bounds and stated the upper bound. Alon proved both in his manuscript. Jingxuan Ding and Collin Yuanjie Ren supplied fixed Lean proofs of the lower and upper bounds respectively."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist absolute real constants $c,C>0$ such that the following bounds on the number $F(n)$ of block-compatible sequences hold for all sufficiently large integers $n$?\n$$\\exp(c\\sqrt n\\log n)<F(n)<\\exp(C\\sqrt n\\log n).$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于块大小序列数量的双边界问题",
           "value": "双边界共同确定可实现块大小序列数的增长阶。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零点和一点时只有空块族，阈值可避开。全点块在稿件定义下合法，若采用非平凡设计约定，纳入它至多增添一个序列。由于平方根乘自然对数趋于无穷，调整正系数即可吸收这一差异。",
+        "correspondence": {
+          "conclusion": "F(n) 严格夹在两个以平方根乘自然对数为共同尺度的实指数值之间。两条界分别对应式（1）的左边和右边。",
+          "correspondence": "冻结英中题面和假设与提交请求逐字一致。Target.lean 与请求中 Lean 文本逐字一致，且其 SHA-256 与官方目标摘要一致。指定的 KaTeX 0.19.1 严格渲染通过两语题面及假设的全部十五处公式。",
+          "definitions": "在 n 点上，每个块至少有两点，每对不同点恰好被覆盖一次。将块基数逐块列出，保留大小重数。有限像集枚举可实现的升序列表，与原文降序列表经反转双射。",
+          "hypotheses": "取独立于 n 的正实常数及一个点数阈值，覆盖所有充分大的自然数。式（1）取一般的成对平衡设计，原刊把平面实现用于后续式（2）。",
+          "reviewer": "site-review-_grUdE9ChF7PiuLxSSH9g383s8upClGTKtGAJ-8wYu8",
+          "scope": "正式来源是式（1）的两侧。Bloom 第 732 号第 2 问和固定版 Formal Conjectures 的对应条目在提交书目中仅定位下界。原刊的序列刻画、式（2）的平面双边界、以式（2）成立为条件的平面极限和同页的单设计重数问题各自独立。",
+          "source_statement": "Erdős 第 VI 节第 2 项在定义 F(n) 后问 Is it true that，式（1）同时显示左、右两条严格不等式，随后一句分别交代上下界。供核的图像和全文档案第 12 页均显示同一题项。期刊第 35 页沿用提交引文中的印刷定位。"
+        },
+        "dependencies": "本次复核依据点名的原文图像、全文、冻结稿、Lean 文本、提交引文和坐标。组合数学、研究论文、开放问题和 Erdős 问题系列分别对应学科、来源、原刊提问形式和关联题集。后续证明的结论与署名按提交书目的定位转述，附引的证明文件没有独立核验。",
+        "domains": "点数和阈值为自然数，点集为 Fin n，块和块族均为有限集。序列元素是自然数基数，序列数转换到实数与指数比较，两个系数是正实数。",
+        "evidence": {
+          "audit_sha256": "c87c68f245ac1755c1b54bc7bbd251e42f312842113915ee193cea21c09eb45f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "51d9c80c80fb3ac36b5d0bb12c85c7b99e95f834d0d8dfbc9fe01be70a0865af"
+        },
+        "nonvacuity": "任意至少两点时可取全体二元块，所以任意阈值之上都存在可计数设计。两条界要求同一计数具有指定的整体增长速率。",
+        "preparer": "site-publication-db0773b8a8049f2041415c581da30e906602c520",
+        "reviewer": "site-review-_grUdE9ChF7PiuLxSSH9g383s8upClGTKtGAJ-8wYu8",
+        "source_sha256": "949e79c49e433b6f7f47ea4c5dd4a80def006c71289031f21a5fc3b6a524971a",
+        "target_digest": "839d365325862c309d3f67a06295b5bfbc96da0a8cfa542a52c75f657aeed16f"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section VI, item 2, equation (1) and the next sentence comparing the two bounds, printed page 35, archive PDF page 12.",
+        "path": "README.md",
+        "prior_credit": "Erdős posed the two bounds and stated the upper bound. Alon proved both in his manuscript. Jingxuan Ding and Collin Yuanjie Ren supplied fixed Lean proofs of the lower and upper bounds respectively.",
+        "revision": "db0773b8a8049f2041415c581da30e906602c520",
+        "sha256": "949e79c49e433b6f7f47ea4c5dd4a80def006c71289031f21a5fc3b6a524971a"
+      },
+      "state": "ready",
+      "target_digest": "839d365325862c309d3f67a06295b5bfbc96da0a8cfa542a52c75f657aeed16f"
     }
   }
 }

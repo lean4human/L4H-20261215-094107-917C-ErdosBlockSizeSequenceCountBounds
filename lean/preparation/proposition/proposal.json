@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Blocks have size between $2$ and $n$ inclusive",
+      "id": "block-size-range",
+      "lean_fragment": "def Erdos732Target.IsDesign {n : ℕ} (blocks : Finset (Finset (Fin n))) : Prop :=\n  (∀ block ∈ blocks, 2 ≤ block.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every pair of distinct points occurs in exactly one block.",
+      "id": "pair-coverage",
+      "lean_fragment": "∀ x y : Fin n, x ≠ y →\n      ∃! block : Finset (Fin n), block ∈ blocks ∧ x ∈ block ∧ y ∈ block",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A block-compatible sequence is a sorted list of block sizes realized by a pairwise balanced design on $n$ points.",
+      "id": "realizable-sequences",
+      "lean_fragment": "open scoped Classical in\nnoncomputable def Erdos732Target.profiles (n : ℕ) : Finset (List ℕ) :=\n  (((Finset.univ : Finset (Fin n)).powerset.powerset).filter\n    Erdos732Target.IsDesign).image\n      (fun blocks => (blocks.val.map Finset.card).sort (· ≤ ·))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number $F(n)$ of block-compatible sequences",
+      "id": "profile-count",
+      "lean_fragment": "((Erdos732Target.profiles n).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist absolute real constants $c,C>0$ such that the following bounds on the number $F(n)$ of block-compatible sequences hold for all sufficiently large integers $n$?",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "∃ (c C : ℝ) (N : ℕ), 0 < c ∧ 0 < C ∧\n    ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exp(c\\sqrt n\\log n)<F(n)",
+      "id": "strict-lower-bound",
+      "lean_fragment": "Real.exp (c * Real.sqrt (n : ℝ) * Real.log (n : ℝ)) <\n        ((Erdos732Target.profiles n).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F(n)<\\exp(C\\sqrt n\\log n)",
+      "id": "strict-upper-bound",
+      "lean_fragment": "((Erdos732Target.profiles n).card : ℝ) <\n        Real.exp (C * Real.sqrt (n : ℝ) * Real.log (n : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db0773b8a8049f2041415c581da30e906602c520",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for both strict bounds with one threshold. Together they determine the growth order of the logarithm of the number of realizable block size lists as the square root of the point count times its logarithm.",
+      "credit": "Paul Erdős posed the two inequalities in equation (1) and described the upper bound as easy to prove. The submitted bibliography credits Noga Alon with written arguments for both bounds and attributes later Lean proofs to Jingxuan Ding for the lower bound and Collin Yuanjie Ren for the upper bound.",
+      "motivation": "Many pairwise balanced designs can give the same sorted list of block sizes. Counting the lists measures how many distinct size patterns are possible on a given number of points.",
+      "statement": "Do there exist absolute real constants $c,C>0$ such that the following bounds on the number $F(n)$ of block-compatible sequences hold for all sufficiently large integers $n$?\n$$\\exp(c\\sqrt n\\log n)<F(n)<\\exp(C\\sqrt n\\log n).$$",
+      "title": "Erdős’s two-sided bounds for the number of block-size sequences"
+    },
+    "zh": {
+      "contribution": "该命题以一个共同阈值表述两个严格界。两界共同确定可实现块大小列表数的对数增长阶，即点数的平方根乘以点数的对数。",
+      "credit": "保罗·埃尔德什在式（1）中提出两条不等式，并指出上界易证。提交书目将双边的书面论证归于诺加·阿隆，将下界和上界的后续 Lean 证明分别归于 Jingxuan Ding 和 Collin Yuanjie Ren。",
+      "motivation": "不同的成对平衡设计可以产生相同的块大小列表。把列表去重后计数，可以知道固定点数下能实现多少种块大小组合。",
+      "statement": "是否存在绝对实常数 $c,C>0$，使得对所有充分大的整数 $n$，$n$ 点上可实现的块大小序列数量 $F(n)$ 满足以下双边界？\n$$\\exp(c\\sqrt n\\log n)<F(n)<\\exp(C\\sqrt n\\log n).$$",
+      "title": "埃尔德什关于块大小序列数量的双边界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-094107-917C-ErdosBlockSizeSequenceCountBounds",
+  "review_scope": {
+    "boundary_cases": "零点和一点时只有空块族，阈值可避开。全点块在稿件定义下合法，若采用非平凡设计约定，纳入它至多增添一个序列。由于平方根乘自然对数趋于无穷，调整正系数即可吸收这一差异。",
+    "correspondence": {
+      "conclusion": "F(n) 严格夹在两个以平方根乘自然对数为共同尺度的实指数值之间。两条界分别对应式（1）的左边和右边。",
+      "correspondence": "冻结英中题面和假设与提交请求逐字一致。Target.lean 与请求中 Lean 文本逐字一致，且其 SHA-256 与官方目标摘要一致。指定的 KaTeX 0.19.1 严格渲染通过两语题面及假设的全部十五处公式。",
+      "definitions": "在 n 点上，每个块至少有两点，每对不同点恰好被覆盖一次。将块基数逐块列出，保留大小重数。有限像集枚举可实现的升序列表，与原文降序列表经反转双射。",
+      "hypotheses": "取独立于 n 的正实常数及一个点数阈值，覆盖所有充分大的自然数。式（1）取一般的成对平衡设计，原刊把平面实现用于后续式（2）。",
+      "reviewer": "site-review-_grUdE9ChF7PiuLxSSH9g383s8upClGTKtGAJ-8wYu8",
+      "scope": "正式来源是式（1）的两侧。Bloom 第 732 号第 2 问和固定版 Formal Conjectures 的对应条目在提交书目中仅定位下界。原刊的序列刻画、式（2）的平面双边界、以式（2）成立为条件的平面极限和同页的单设计重数问题各自独立。",
+      "source_statement": "Erdős 第 VI 节第 2 项在定义 F(n) 后问 Is it true that，式（1）同时显示左、右两条严格不等式，随后一句分别交代上下界。供核的图像和全文档案第 12 页均显示同一题项。期刊第 35 页沿用提交引文中的印刷定位。"
+    },
+    "dependencies": "本次复核依据点名的原文图像、全文、冻结稿、Lean 文本、提交引文和坐标。组合数学、研究论文、开放问题和 Erdős 问题系列分别对应学科、来源、原刊提问形式和关联题集。后续证明的结论与署名按提交书目的定位转述，附引的证明文件没有独立核验。",
+    "domains": "点数和阈值为自然数，点集为 Fin n，块和块族均为有限集。序列元素是自然数基数，序列数转换到实数与指数比较，两个系数是正实数。",
+    "nonvacuity": "任意至少两点时可取全体二元块，所以任意阈值之上都存在可计数设计。两条界要求同一计数具有指定的整体增长速率。",
+    "preparer": "site-publication-db0773b8a8049f2041415c581da30e906602c520",
+    "reviewer": "site-review-_grUdE9ChF7PiuLxSSH9g383s8upClGTKtGAJ-8wYu8",
+    "source_sha256": "949e79c49e433b6f7f47ea4c5dd4a80def006c71289031f21a5fc3b6a524971a",
+    "target_digest": "839d365325862c309d3f67a06295b5bfbc96da0a8cfa542a52c75f657aeed16f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section VI, item 2, equation (1) and the next sentence comparing the two bounds, printed page 35, archive PDF page 12.",
+    "path": "README.md",
+    "prior_credit": "Erdős posed the two bounds and stated the upper bound. Alon proved both in his manuscript. Jingxuan Ding and Collin Yuanjie Ren supplied fixed Lean proofs of the lower and upper bounds respectively.",
+    "revision": "db0773b8a8049f2041415c581da30e906602c520",
+    "sha256": "949e79c49e433b6f7f47ea4c5dd4a80def006c71289031f21a5fc3b6a524971a"
+  },
+  "source_digest": "949e79c49e433b6f7f47ea4c5dd4a80def006c71289031f21a5fc3b6a524971a",
+  "sources": {
+    "README.md": {
+      "sha256": "949e79c49e433b6f7f47ea4c5dd4a80def006c71289031f21a5fc3b6a524971a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef Erdos732Target.IsDesign {n : ℕ} (blocks : Finset (Finset (Fin n))) : Prop :=\n  (∀ block ∈ blocks, 2 ≤ block.card) ∧\n    ∀ x y : Fin n, x ≠ y →\n      ∃! block : Finset (Fin n), block ∈ blocks ∧ x ∈ block ∧ y ∈ block\n\nopen scoped Classical in\nnoncomputable def Erdos732Target.profiles (n : ℕ) : Finset (List ℕ) :=\n  (((Finset.univ : Finset (Fin n)).powerset.powerset).filter\n    Erdos732Target.IsDesign).image\n      (fun blocks => (blocks.val.map Finset.card).sort (· ≤ ·))\n\ndef wishpool_target_prop : Prop :=\n  ∃ (c C : ℝ) (N : ℕ), 0 < c ∧ 0 < C ∧\n    ∀ n : ℕ, N ≤ n →\n      Real.exp (c * Real.sqrt (n : ℝ) * Real.log (n : ℝ)) <\n        ((Erdos732Target.profiles n).card : ℝ) ∧\n      ((Erdos732Target.profiles n).card : ℝ) <\n        Real.exp (C * Real.sqrt (n : ℝ) * Real.log (n : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "839d365325862c309d3f67a06295b5bfbc96da0a8cfa542a52c75f657aeed16f"
+  },
+  "target_id": "proposition"
+}

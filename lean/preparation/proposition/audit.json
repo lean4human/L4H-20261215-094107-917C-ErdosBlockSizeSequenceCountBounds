@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "二元块可取。n 本身也可取，此时任何其他大小至少为二的块都会重复覆盖其中的点对。",
+      "clause": "block-size-range",
+      "conclusion": "显式下界和类型给出的上界合起来恰是冻结中英稿中的含端点范围。",
+      "definitions": "块是 Fin n 的子集。有限子集的基数至多为母集基数 n，故类型已经给出闭区间的上端点。",
+      "dependencies": "这里依赖 Fin n 的基数、有限集合的子集基数界以及下一条的唯一覆盖条件。",
+      "hypotheses": "合法块至少含两个点，因而每个块都能覆盖点对。点数由母集的基数确定。",
+      "nonvacuity": "对每个 n 至少为二，取所有二元子集可实现下端点，取唯一的全点集可实现上端点。",
+      "quantifiers": "固定点数 n 和候选块族后，要求块族内的每一个块都满足大小下界。",
+      "scope_and_credit": "这是式（1）的一般成对平衡设计的块约定。即使采用原文同页 de Bruijn–Erdős 结果所暗示的非平凡设计约定，纳入全点块也只给序列数加一，渐近等价见计数条款。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零点和一点时没有不同点对，覆盖部分真空成立。大小限制迫使块族为空，渐近阈值避开这些值。",
+      "clause": "pair-coverage",
+      "conclusion": "覆盖映射恰好分割点对集合，从而原文的必要条件即各块内点对数之和等于 n 点的点对数。",
+      "definitions": "同一个块同时含 x 和 y 的条件对两点对称，故按有序变量量化与按无序点对量化等效。",
+      "dependencies": "使用 Fin n 的有限子集及存在唯一量词。重新标号保留成员关系、块大小和点对覆盖。",
+      "hypotheses": "要求 x 与 y 不同，并在候选族中寻找包含两点的块。每个合格块还满足大小限制。",
+      "nonvacuity": "由所有二元子集组成的块族对每对点恰好覆盖一次，例如三点上的三个二元块。",
+      "quantifiers": "对所有不同的 x、y，存在唯一一个属于该块族且同时含两点的块。",
+      "scope_and_credit": "这是 Erdős 第 VI 节第 2 项式（1）的设计类定义。该项在式（1）之前提出可实现序列的充要条件问题，点对和式在那里只作为必要条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不同块可以有相同大小。例如三个不同的二元块产生三个数值二，映射和排序均保留三次。",
+      "clause": "realizable-sequences",
+      "conclusion": "像集包含每个可实现的排序序列。不同块族若产生相同列表，就在像集中合并为一个元素。",
+      "definitions": "第一层幂集枚举所有块，第二层枚举块族。过滤后逐块取基数，再对基数多重集排序。",
+      "dependencies": "依赖成对平衡条件筛选真实设计，以及 Finset.image、Multiset.map 和排序的语义。这里只静态核对 Lean 声明。",
+      "hypotheses": "任意 n 点集可重标为 Fin n。大小至少为二且点对恰好覆盖一次，排除了重复出现同一个块。",
+      "nonvacuity": "全体二元块始终产生一个序列。对 n 至少为三，单个全点块还产生另一个序列。",
+      "quantifiers": "固定 n 后，一个序列属于枚举结果，当且仅当存在一个 n 点上的成对平衡设计产生它。",
+      "scope_and_credit": "Erdős 逐项记为降序，Lean 采用升序。反转在这两套规范列表间给出双射，逐项大小和重数都对应。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为三时，冻结定义给出列表 [2,2,2] 和 [3]，共两个。若排除全点块，差异恰为后一个列表。",
+      "clause": "profile-count",
+      "conclusion": "序列计数与点的标号无关，反转排序也保持基数。若旧约定排除全点块，稿件的计数对每个 n 至少为二恰好多一。",
+      "definitions": "F(n) 对应有限列表像集的基数。比较指数界时，Lean 把自然数基数嵌入实数。",
+      "dependencies": "依赖有限像集去重和自然数到实数的保序嵌入。关于全点块的换算仅用 g 趋于无穷及常数可选。",
+      "hypotheses": "同一 n、设计条件和排序规则共同确定计数对象。两条不等式使用同一个计数。",
+      "nonvacuity": "全二元块设计给出至少一个序列。令 g 为平方根乘对数，g 趋于无穷。从下界扣除一个序列可把正指数常数 c 减半，从上界加回一个序列可把 C 增加一，严格双边界仍等价。",
+      "quantifiers": "对每个固定 n 计数符合定义的全部序列，每个不同序列恰占一个计数单位。",
+      "scope_and_credit": "对应档案第 12 页第 2 项中 Denote by F(n) the number of such sequences 一句。此处的计数是式（1）里的一般设计序列数，平面点集另用小写 f。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为一时，指数中的自然对数项为零，严格双边夹逼无法成立。阈值可提高到至少二。",
+      "clause": "eventual-quantifiers",
+      "conclusion": "自然数和整数在充分大时给出同一量化范围，命题涵盖所有足够大的点数，包括非素数幂及非平方数。",
+      "definitions": "绝对常数由量词顺序保证与点数无关。若分别获得两条最终界，取两个阈值的最大值即可共用阈值。",
+      "dependencies": "依赖 n 是有限点集基数以及实正性和自然数阈值。没有限制点集必须来自已知的射影平面构造。",
+      "hypotheses": "原文式（1）以点数 n 为变量，冻结稿将隐含的渐近读法明确为充分大的整数。",
+      "nonvacuity": "任何自然数阈值后都有无穷多个点数，而且每个这样的点数都有由全体二元块构成的设计。",
+      "quantifiers": "先存在两个正实常数和一个自然数阈值，再对每个不小于阈值的 n 同时要求两界。",
+      "scope_and_credit": "式（1）直接提出一般设计的渐近问题。原文把式（2）的平面计数极限另列为以式（2）成立为前提的后续问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指数在 n 为一时化为零，且 n 为二时 F(n) 为一。正 c 下这些点数可由渐近阈值排除。",
+      "clause": "strict-lower-bound",
+      "conclusion": "指数值严格小于 F(n)，对应式（1）左侧的方向，并保留完整的平方根乘对数尺度。",
+      "definitions": "指数是 c 乘 n 的实平方根再乘 n 的自然对数，与原文 c₁ 乘 n 的二分之一次幂和对数相同。",
+      "dependencies": "依赖共同阈值、左侧实指数表达式以及有限像集基数。原刊的数学归属由式（1）及下一句直接核对。",
+      "hypotheses": "在共同阈值之上比较一般设计的序列计数。冻结稿的自然对数约定与 Lean 的 Real.log 一致。",
+      "nonvacuity": "当 n 无界增大时，下界趋于无穷。始终存在一个设计这一事实不足以满足所要求的增长。",
+      "quantifiers": "同一个正实常数 c 对每个达到共同阈值的 n 给出下界。",
+      "scope_and_credit": "Erdős 明言未能证明式（1）的下界。提交书目将后续书面下界定位到 Noga Alon 作者稿定理 2.3，并将固定 Lean 下界归于 Jingxuan Ding。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一旦取 n 大于一，平方根乘对数为正。若两界同时成立，必有 c 小于 C，这由严格双边界推出。",
+      "clause": "strict-upper-bound",
+      "conclusion": "F(n) 严格小于右侧指数值。该方向和尺度与式（1）右侧及冻结中英稿一致。",
+      "definitions": "指数的 n 依赖与下界相同，只将系数换为上界系数 C，对应原文的 c₂。",
+      "dependencies": "依赖序列基数、实数比较与指数。指定的 KaTeX 0.19.1 在两种题面的显示公式中都渲染出两个小于号及两处平方根乘对数。",
+      "hypotheses": "上界与下界共用一般成对平衡设计的序列数和点数范围。对照时保留式（1）指数中的对数因子。",
+      "nonvacuity": "每个有限 n 的计数有限只提供逐点有限性。一个固定 C 同时控制所有足够大的 n 才提供所要求的上界。",
+      "quantifiers": "存在与 c 同时选定的正实常数 C，并对每个达到共同阈值的 n 使用此 C。",
+      "scope_and_credit": "Erdős 在式（1）后直言上界容易证明。提交书目将书面上界定位到 Alon 作者稿第 3 节第 3 条，并将固定 Lean 上界归于 Collin Yuanjie Ren。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "51d9c80c80fb3ac36b5d0bb12c85c7b99e95f834d0d8dfbc9fe01be70a0865af",
+  "repository": "lean4human/L4H-20261215-094107-917C-ErdosBlockSizeSequenceCountBounds",
+  "reviewer_operation": "site-review-_grUdE9ChF7PiuLxSSH9g383s8upClGTKtGAJ-8wYu8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "指定图像与全文的档案第 12 页均给出第 VI 节第 2 项的原句及式（1）。题目定义 F(n) 后直接问两条严格界，下一句指出上界易证且作者未获下界。这支持将开放问题标为原刊陈述形态，同时保留书目所列的后续解答信用。原刊降序的块大小列表与 Lean 升序列表由反转一一对应。若原刊沿用标准的非平凡设计约定，稿件允许全点块只增加一个序列，在常数存在量化下仍是同一渐近命题。式（2）所涉及的平面实现及其成立才追问的极限适用于另一问。档案页码由图像和 PDF 确认，印刷第 35 页来自给定的期刊引文。静态对应和公式渲染支持本次来源评审，后续证明引用按提交书目核对。",
+  "source_digest": "949e79c49e433b6f7f47ea4c5dd4a80def006c71289031f21a5fc3b6a524971a",
+  "target_id": "proposition"
+}
