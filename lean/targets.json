@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-094107-917C-ErdosBlockSizeSequenceCountBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "839d365325862c309d3f67a06295b5bfbc96da0a8cfa542a52c75f657aeed16f",
+      "source": {
+        "revision": "99be62413b4e9789d9f0317dca3c936c65e34b26",
+        "path": "README.md",
+        "sha256": "8e46c80840cccfd6984560b1dda150fa15c97eb043830ee3b47fbc5ef6ae5231",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section VI, item 2, equation (1) and the next sentence comparing the two bounds, printed page 35, archive PDF page 12.",
+        "prior_credit": "Erdős posed the two bounds and stated the upper bound. Alon proved both in his manuscript. Jingxuan Ding and Collin Yuanjie Ren supplied fixed Lean proofs of the lower and upper bounds respectively."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist absolute real constants $c,C>0$ such that the following bounds on the number $F(n)$ of block-compatible sequences hold for all sufficiently large integers $n$?\n$$\\exp(c\\sqrt n\\log n)<F(n)<\\exp(C\\sqrt n\\log n).$$",
+          "title": "Erdős’s two-sided bounds for the number of block-size sequences",
+          "value": "The two bounds determine the growth order of the number of realizable size sequences."
+        },
+        "zh": {
+          "statement": "是否存在绝对实常数 $c,C>0$，使得对所有充分大的整数 $n$，$n$ 点上可实现的块大小序列数量 $F(n)$ 满足以下双边界？\n$$\\exp(c\\sqrt n\\log n)<F(n)<\\exp(C\\sqrt n\\log n).$$",
+          "title": "埃尔德什关于块大小序列数量的双边界问题",
+          "value": "双边界共同确定可实现块大小序列数的增长阶。"
+        }
+      }
+    }
+  }
 }
